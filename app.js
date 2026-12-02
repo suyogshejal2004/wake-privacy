@@ -8,12 +8,12 @@
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const supportEmail = document.getElementById("supportEmail");
 
-  // ── Theme Switcher (Dark Obsidian default, respects saved preference) ────
+  // ── Theme Switcher (saved preference, else system setting) ────
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "light" ? "#F6F5F1" : "#0E0F12");
+      metaTheme.setAttribute("content", "#17123D");
     }
     if (themeIcon && themeLabel) {
       if (theme === "light") {
@@ -26,34 +26,97 @@
     }
   }
 
-  const savedTheme = localStorage.getItem("wake_privacy_theme");
-  const initialTheme =
-    savedTheme === "light" || savedTheme === "dark"
-      ? savedTheme
-      : window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark";
-  applyTheme(initialTheme);
+  applyTheme(root.getAttribute("data-theme") || "light");
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
-      localStorage.setItem("wake_privacy_theme", next);
+      try {
+        localStorage.setItem("wake_privacy_theme", next);
+      } catch {
+        /* storage blocked: theme still applies for this visit */
+      }
     });
   }
 
-  // ── Live Digital Alarm Clock Preview ──────────────────────────────────────
+  // ── Live Alarm Clock ──────────────────────────────────────────────────────
+  const handH = document.getElementById("handH");
+  const handM = document.getElementById("handM");
   function updateClock() {
-    if (!liveClock) return;
     const now = new Date();
-    liveClock.textContent = now.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    if (liveClock) {
+      liveClock.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    if (handH && handM) {
+      handM.style.transform = `rotate(${now.getMinutes() * 6}deg)`;
+      handH.style.transform = `rotate(${(now.getHours() % 12) * 30 + now.getMinutes() / 2}deg)`;
+    }
   }
   updateClock();
   setInterval(updateClock, 15000);
+
+  // ── Wake Mission Demo (silent; nothing is stored or sent) ─────────────────
+  const alarm = document.getElementById("alarm");
+  const status = document.getElementById("missionStatus");
+  const sum = document.getElementById("missionSum");
+  const options = document.getElementById("missionOptions");
+  const again = document.getElementById("missionAgain");
+  let ringTimer;
+
+  const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  function ring(seconds = 12) {
+    clearTimeout(ringTimer);
+    alarm.dataset.state = "ringing";
+    // stop moving after a while so it does not distract from reading
+    ringTimer = setTimeout(() => (alarm.dataset.state = "idle"), seconds * 1000);
+  }
+
+  function newMission() {
+    const a = randomInt(12, 48);
+    const b = randomInt(13, 49);
+    const answer = a + b;
+    const choices = [answer, answer + 10, answer - randomInt(1, 3)].sort(() => Math.random() - 0.5);
+    sum.textContent = `${a} + ${b}`;
+    status.textContent = "Ringing. Solve this to stop it.";
+    sum.hidden = options.hidden = false;
+    again.hidden = true;
+    options.replaceChildren(
+      ...choices.map((value) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = value;
+        button.addEventListener("click", () => {
+          if (value === answer) {
+            clearTimeout(ringTimer);
+            alarm.dataset.state = "solved";
+            status.textContent = "Alarm stopped. Good morning!";
+            sum.hidden = options.hidden = true;
+            again.hidden = false;
+            again.focus({ preventScroll: true });
+          } else {
+            newMission();
+            ring();
+            status.textContent = "Wrong answer. Still ringing!";
+            options.firstElementChild.focus({ preventScroll: true });
+            if (navigator.vibrate) navigator.vibrate(200);
+          }
+        });
+        return button;
+      }),
+    );
+  }
+
+  if (alarm && status && sum && options && again) {
+    newMission();
+    ring();
+    again.addEventListener("click", () => {
+      newMission();
+      ring();
+      options.firstElementChild.focus({ preventScroll: true });
+    });
+  }
 
   // ── Scroll Progress Bar ───────────────────────────────────────────────────
   function updateProgress() {
@@ -65,27 +128,37 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 
-  // ── Active TOC Section Highlighting ───────────────────────────────────────
+  // ── Active Section Highlighting ───────────────────────────────────────────
   const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
   const sections = Array.from(document.querySelectorAll(".policy-card"));
+  const tocList = document.querySelector(".toc ul");
+  let activeId = "";
 
-  if ("IntersectionObserver" in window && tocLinks.length && sections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          const id = visible[0].target.getAttribute("id");
-          tocLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-          });
-        }
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0.05 },
-    );
-    sections.forEach((sec) => observer.observe(sec));
+  function updateActive() {
+    if (!sections.length || !tocList) return;
+    const line = window.innerHeight * 0.35;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const current = atEnd
+      ? sections[sections.length - 1]
+      : sections.filter((sec) => sec.getBoundingClientRect().top <= line).pop() || sections[0];
+    if (current.id === activeId) return;
+    activeId = current.id;
+    tocLinks.forEach((link) => {
+      const on = link.getAttribute("href") === `#${activeId}`;
+      link.classList.toggle("active", on);
+      if (on) {
+        link.setAttribute("aria-current", "true");
+        // keep the active chip visible in the swipeable phone menu
+        const delta = link.getBoundingClientRect().left - tocList.getBoundingClientRect().left;
+        tocList.scrollTo({ left: tocList.scrollLeft + delta - 16 });
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
   }
+  window.addEventListener("scroll", updateActive, { passive: true });
+  window.addEventListener("resize", updateActive);
+  updateActive();
 
   // ── Copy Support Email ────────────────────────────────────────────────────
   if (copyEmailBtn && supportEmail) {
