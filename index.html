@@ -1,21 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Privacy Policy — Wake: Heavy Sleeper Alarm</title>
   <meta
     name="description"
     content="Official Privacy Policy for Wake: Heavy Sleeper Alarm (com.suyog.wake). Local-first alarm clock, wake challenges, stopwatch, and timers with transparent Google Play Data Safety disclosures."
   />
-  <meta name="theme-color" content="#0E0F12" />
+  <meta name="theme-color" content="#17123D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    /* set theme before first paint */
+    (function () {
+      var t;
+      try { t = localStorage.getItem("wake_privacy_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -46,85 +55,77 @@
           id="themeToggle"
           aria-label="Toggle Light and Dark Theme"
         >
-          <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
-          <span id="themeLabel">Light</span>
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Dark</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero: ringing alarm. Solve the sum and the sun comes up. -->
   <section class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="sky" aria-hidden="true"><span class="sun"></span></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>PRIVACY POLICY · LOCAL-FIRST ARCHITECTURE</span>
-        </div>
-
         <h1>Wake: Heavy Sleeper Alarm</h1>
+        <p class="policy-title">Privacy Policy</p>
         <p class="hero-subtitle">
           Engineered to wake the deepest sleepers with QR missions, steps, shake, math challenges,
           and exact lock-screen alarms — <strong>without accounts, ads, or selling your personal data</strong>.
         </p>
-
-        <div class="meta-pills">
-          <span class="meta-pill">Effective: <strong>December 2, 2026</strong></span>
-          <span class="meta-pill">App Name: <strong>Wake</strong></span>
-          <span class="meta-pill">Version: <strong>1.0</strong></span>
-        </div>
+        <dl class="meta">
+          <div><dt>Effective</dt><dd>December 2, 2026</dd></div>
+          <div><dt>App name</dt><dd>Wake</dd></div>
+          <div><dt>Version</dt><dd>1.0</dd></div>
+        </dl>
+        <a class="btn-primary" href="#overview">Read the policy</a>
       </div>
 
-      <!-- Visual Heavy-Sleeper Alarm Widget -->
-      <aside class="alarm-preview-card" aria-label="Wake Heavy Sleeper Privacy Status">
-        <div class="alarm-card-head">
-          <span class="mode-chip">BEAST MODE PROTECTED</span>
-          <span class="mono-live" id="liveClock">06:30 AM</span>
-        </div>
-        <div class="alarm-ring-wrap">
-          <div class="alarm-ring">
-            <div class="alarm-ring-inner">
-              <span class="ring-kicker">ON-DEVICE DATA</span>
-              <span class="ring-stat">100%</span>
-              <span class="ring-sub">Alarms · QRs · History</span>
+      <div class="alarm" id="alarm" data-state="ringing">
+        <div class="clock-stage" aria-hidden="true">
+          <span class="wave wave-a"></span><span class="wave wave-b"></span>
+          <div class="clock">
+            <span class="bell bell-l"></span><span class="bell bell-r"></span>
+            <span class="hammer"></span>
+            <span class="foot foot-l"></span><span class="foot foot-r"></span>
+            <div class="face">
+              <span class="hand hand-h" id="handH"></span>
+              <span class="hand hand-m" id="handM"></span>
+              <span class="pin"></span>
+              <span class="digital" id="liveClock">06:30</span>
             </div>
           </div>
         </div>
-        <div class="alarm-card-foot">
-          <span>Zero User Accounts</span>
-          <span class="dot-sep">•</span>
-          <span>Zero Ads</span>
-        </div>
-      </aside>
-    </div>
 
-    <!-- Summary Trust Cards -->
-    <div class="container trust-grid">
-      <article class="trust-card">
-        <div class="trust-icon orange" aria-hidden="true">01</div>
-        <h2>No Sign-In Needed</h2>
-        <p>Use every alarm, challenge, stopwatch, and timer immediately without creating an account.</p>
-      </article>
-      <article class="trust-card">
-        <div class="trust-icon green" aria-hidden="true">02</div>
-        <h2>Stored On-Device</h2>
-        <p>Alarm schedules, wake history, custom QRs, and timers stay in private Room &amp; DataStore storage.</p>
-      </article>
-      <article class="trust-card">
-        <div class="trust-icon crimson" aria-hidden="true">03</div>
-        <h2>On-Device Missions</h2>
-        <p>Camera QR frames and motion/step sensors are processed live in memory and never uploaded.</p>
-      </article>
-      <article class="trust-card">
-        <div class="trust-icon blue" aria-hidden="true">04</div>
-        <h2>Play-Aligned Transparency</h2>
-        <p>Matches our Google Play Data Safety form accurately, including ML Kit SDK diagnostics.</p>
-      </article>
+        <div class="mission">
+          <p class="mission-status" id="missionStatus" role="status">Ringing. Solve this to stop it.</p>
+          <p class="mission-sum" id="missionSum">17 + 26</p>
+          <div class="mission-options" id="missionOptions"></div>
+          <button type="button" class="mission-again" id="missionAgain" hidden>Ring it again</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Main Policy Content + Sticky TOC -->
+  <section class="promises container" aria-label="Privacy summary">
+    <article class="promise">
+      <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+      <div><h2>No Sign-In Needed</h2><p>Use every alarm, challenge, stopwatch, and timer immediately without creating an account.</p></div>
+    </article>
+    <article class="promise">
+      <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><h2>Stored On-Device</h2><p>Alarm schedules, wake history, custom QRs, and timers stay in private Room &amp; DataStore storage.</p></div>
+    </article>
+    <article class="promise">
+      <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/></svg>
+      <div><h2>On-Device Missions</h2><p>Camera QR frames and motion/step sensors are processed live in memory and never uploaded.</p></div>
+    </article>
+    <article class="promise">
+      <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
+      <div><h2>Play-Aligned Transparency</h2><p>Matches our Google Play Data Safety form accurately, including ML Kit SDK diagnostics.</p></div>
+    </article>
+  </section>
+
   <main class="container layout">
     <nav class="toc" aria-label="Privacy Policy Sections">
       <p class="toc-title">On This Page</p>
@@ -181,38 +182,44 @@
 
         <div class="perm-grid">
           <div class="perm-item">
+              <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3 2 6M22 6l-3-3"/></svg>
             <h3>Exact Alarms &amp; Reboot Recovery</h3>
-            <code>SCHEDULE_EXACT_ALARM · USE_EXACT_ALARM · RECEIVE_BOOT_COMPLETED · WAKE_LOCK</code>
+            <div class="perm-codes"><code>SCHEDULE_EXACT_ALARM</code><code>USE_EXACT_ALARM</code><code>RECEIVE_BOOT_COMPLETED</code><code>WAKE_LOCK</code></div>
             <p>Ensures alarms and timers fire on the exact second—even in Doze mode or after your phone restarts.</p>
           </div>
 
           <div class="perm-item">
+              <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4M10 18h4"/></svg>
             <h3>Full-Screen Alerts &amp; Live Updates</h3>
-            <code>USE_FULL_SCREEN_INTENT · POST_NOTIFICATIONS · POST_PROMOTED_NOTIFICATIONS · VIBRATE</code>
+            <div class="perm-codes"><code>USE_FULL_SCREEN_INTENT</code><code>POST_NOTIFICATIONS</code><code>POST_PROMOTED_NOTIFICATIONS</code><code>VIBRATE</code></div>
             <p>Displays lock-screen ringing/timer completion screens, ongoing countdowns, stopwatch status chips, and alarm vibration.</p>
           </div>
 
           <div class="perm-item">
+              <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
             <h3>Foreground Services</h3>
-            <code>FOREGROUND_SERVICE · MEDIA_PLAYBACK · SPECIAL_USE</code>
+            <div class="perm-codes"><code>FOREGROUND_SERVICE</code><code>MEDIA_PLAYBACK</code><code>SPECIAL_USE</code></div>
             <p>Keeps alarm/timer audio playing reliably until dismissed and maintains the user-started live stopwatch notification.</p>
           </div>
 
           <div class="perm-item">
+              <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
             <h3>Camera (QR Mission Only)</h3>
-            <code>CAMERA</code>
+            <div class="perm-codes"><code>CAMERA</code></div>
             <p>Used solely to scan your registered QR/barcode to dismiss an alarm. Live camera frames stay in memory during scanning and are <strong>never saved, recorded, or transmitted off-device</strong>.</p>
           </div>
 
           <div class="perm-item">
+              <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
             <h3>Activity &amp; Motion Sensors (Steps / Shake Missions)</h3>
-            <code>ACTIVITY_RECOGNITION · SensorManager</code>
+            <div class="perm-codes"><code>ACTIVITY_RECOGNITION</code><code>SensorManager</code></div>
             <p>Reads step detector and accelerometer data temporarily while an active Steps or Shake mission is on screen. Raw sensor streams are never stored or uploaded.</p>
           </div>
 
           <div class="perm-item">
+              <svg class="perm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
             <h3>System Audio &amp; Video Pickers</h3>
-            <code>Android Photo Picker · System Document Picker</code>
+            <div class="perm-codes"><code>Android Photo Picker</code><code>System Document Picker</code></div>
             <p>Lets you choose a custom alarm sound or wake video without requiring broad storage permissions.</p>
           </div>
         </div>
@@ -237,19 +244,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Diagnostics</strong></td>
-                <td>Device model, OS build, package/app version, scan latency, initialization/error codes via Google ML Kit SDK.</td>
-                <td>Collected (not shared); encrypted via HTTPS; used strictly for App functionality &amp; SDK analytics.</td>
+                <td data-label="Category"><strong>Diagnostics</strong></td>
+                <td data-label="Details">Device model, OS build, package/app version, scan latency, initialization/error codes via Google ML Kit SDK.</td>
+                <td data-label="Purpose &amp; Handling">Collected (not shared); encrypted via HTTPS; used strictly for App functionality &amp; SDK analytics.</td>
               </tr>
               <tr>
-                <td><strong>Device or other IDs</strong></td>
-                <td>Non-user-identifying per-installation diagnostic identifier generated by ML Kit.</td>
-                <td>Collected (not shared); encrypted via HTTPS; used strictly for SDK diagnostics &amp; analytics.</td>
+                <td data-label="Category"><strong>Device or other IDs</strong></td>
+                <td data-label="Details">Non-user-identifying per-installation diagnostic identifier generated by ML Kit.</td>
+                <td data-label="Purpose &amp; Handling">Collected (not shared); encrypted via HTTPS; used strictly for SDK diagnostics &amp; analytics.</td>
               </tr>
               <tr>
-                <td><strong>Camera / Barcodes</strong></td>
-                <td>Camera preview frames and decoded QR string matching.</td>
-                <td><strong>100% On-device only.</strong> Never sent to Google or developer servers.</td>
+                <td data-label="Category"><strong>Camera / Barcodes</strong></td>
+                <td data-label="Details">Camera preview frames and decoded QR string matching.</td>
+                <td data-label="Purpose &amp; Handling"><strong>100% On-device only.</strong> Never sent to Google or developer servers.</td>
               </tr>
             </tbody>
           </table>
